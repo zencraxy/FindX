@@ -7,7 +7,8 @@ Ready-to-upload `.ino` sketches for **Arduino IDE** with **zero external librari
 ## Prerequisites in Arduino IDE
 1. Open **Arduino IDE** -> **Boards Manager** -> install **`esp32` by Espressif Systems** (works with both v2.x and v3.x).
 2. Select **Tools -> Board -> ESP32 Arduino -> ESP32 Dev Module**.
-3. Select your **Port** (`COMx` on Windows).
+3. **Important (Fix `Sketch too big` error):** Go to **Tools -> Partition Scheme -> `Huge APP (3MB No OTA/1MB SPIFFS)`** (or `Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS)`). The default `1.2MB APP` (`1,310,720` bytes) is too small for the built-in ESP32 BLE + Wi-Fi stack (~1.75 MB).
+4. Select your **Port** (`COMx` on Windows).
 
 ---
 
@@ -27,10 +28,7 @@ Ready-to-upload `.ino` sketches for **Arduino IDE** with **zero external librari
 ---
 
 ## 2. Upload the Fixed BLE Gateway (`findx_gateway.ino`)
-1. Open `d:\findex\electronics\arduino_firmware\findx_gateway\findx_gateway.ino`.
-2. Edit lines `15–20` at the top of the file:
-   - `WIFI_SSID` & `WIFI_PASSWORD`
-   - `GATEWAY_ID`, `GATEWAY_ZONE` (e.g., `"Living Room"`)
-   - `BACKEND_URL` (your PC's LAN IP, e.g., `http://192.168.1.100:8000/api/v1/sightings/gateway`)
-3. Click **Upload** and open **Serial Monitor** (`115200` baud).
+1. Copy `electronics/arduino_firmware/findx_gateway/secrets.example.h` to `secrets.h` in the same folder (`secrets.h` is git-ignored so your Wi-Fi password stays private).
+2. Edit `secrets.h` with your `FINDX_WIFI_SSID`, `FINDX_WIFI_PASSWORD`, `FINDX_GATEWAY_ID`, `FINDX_GATEWAY_ZONE`, and `FINDX_BACKEND_URL`.
+3. Open `d:\findex\electronics\arduino_firmware\findx_gateway\findx_gateway.ino`, click **Upload**, and open **Serial Monitor** (`115200` baud).
 4. Even before running the backend, the Serial Monitor will print every `FindX` tag detected nearby with its smoothed `rssi`!

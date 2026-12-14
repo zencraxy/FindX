@@ -19,13 +19,21 @@
 #include <BLEAdvertisedDevice.h>
 
 // ===================== USER CONFIGURATION ======================
-const char *WIFI_SSID     = "YourWiFiName";
-const char *WIFI_PASSWORD = "YourWiFiPassword";
+// Put your private Wi-Fi & backend URL in "secrets.h" (git-ignored).
+// Falls back to "secrets.example.h" if "secrets.h" does not exist yet.
+#if __has_include("secrets.h")
+#include "secrets.h"
+#else
+#include "secrets.example.h"
+#endif
 
-const char *GATEWAY_ID    = "gw-room-1";
-const char *GATEWAY_ZONE  = "Living Room";
-const char *BACKEND_URL   = "http://192.168.1.100:8000/api/v1/sightings/gateway";
-const char *API_KEY       = ""; // Optional: leave "" if not used
+const char *WIFI_SSID     = FINDX_WIFI_SSID;
+const char *WIFI_PASSWORD = FINDX_WIFI_PASSWORD;
+
+const char *GATEWAY_ID    = FINDX_GATEWAY_ID;
+const char *GATEWAY_ZONE  = FINDX_GATEWAY_ZONE;
+const char *BACKEND_URL   = FINDX_BACKEND_URL;
+const char *API_KEY       = FINDX_API_KEY;
 
 #define LED_PIN             2   // Onboard LED blinks when uploading sightings
 #define SCAN_TIME_SEC       4   // BLE scan duration per cycle (seconds)

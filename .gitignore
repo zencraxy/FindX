@@ -1,3 +1,9 @@
+# Secrets & local firmware config (never commit Wi-Fi passwords or API keys)
+**/secrets.h
+secrets.h
+sdkconfig
+sdkconfig.old
+
 # Miscellaneous
 *.class
 *.lock
