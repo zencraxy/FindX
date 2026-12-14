@@ -1,0 +1,46 @@
+menu "FindX BLE Tag Configuration"
+
+    config FINDX_LED_GPIO
+        int "Locate & Status LED GPIO"
+        default 2
+        help
+            GPIO connected to the status/locate LED (GPIO 2 on most ESP32 DevKits,
+            GPIO 8 on many ESP32-C3 SuperMini boards). Set to -1 to disable.
+
+    config FINDX_LED_ACTIVE_LOW
+        bool "Status LED is active-low"
+        default n
+        help
+            Enable if your board's LED turns on when GPIO is driven LOW.
+
+    config FINDX_BUTTON_GPIO
+        int "User Button GPIO (Active Low)"
+        default 0
+        help
+            GPIO connected to a push button to GND (BOOT button is GPIO 0 on ESP32,
+            GPIO 9 on ESP32-C3). Set to -1 to disable.
+
+    config FINDX_ADV_INTERVAL_MS
+        int "BLE Advertising Interval (ms)"
+        range 100 4000
+        default 500
+        help
+            Higher values save battery (e.g., 1000-2000ms); lower values make
+            nearby RSSI tracking more responsive (e.g., 250-500ms).
+
+    config FINDX_BATTERY_ADC_ENABLE
+        bool "Enable LiPo Battery Voltage ADC Measurement"
+        default n
+        help
+            Enable if using a 2:1 voltage divider connected to an ADC1 pin.
+            When disabled, tag advertises 0xFF (USB/external powered).
+
+    config FINDX_BATTERY_ADC_CHANNEL
+        int "Battery ADC1 Channel (0-7)"
+        depends on FINDX_BATTERY_ADC_ENABLE
+        range 0 7
+        default 0
+        help
+            ADC1 channel connected to the battery voltage divider midpoint.
+
+endmenu

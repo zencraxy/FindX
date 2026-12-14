@@ -1,0 +1,38 @@
+menu "FindX BLE Gateway Configuration"
+
+    config FINDX_WIFI_SSID
+        string "Wi-Fi SSID"
+        default "YourWiFiName"
+
+    config FINDX_WIFI_PASSWORD
+        string "Wi-Fi Password"
+        default "YourWiFiPassword"
+
+    config FINDX_GATEWAY_ID
+        string "Unique Gateway ID"
+        default "gw-room-1"
+
+    config FINDX_GATEWAY_ZONE
+        string "Room / Zone Label"
+        default "Living Room"
+
+    config FINDX_BACKEND_URL
+        string "Backend Sightings Endpoint URL"
+        default "http://192.168.1.100:8000/api/v1/sightings/gateway"
+
+    config FINDX_GATEWAY_API_KEY
+        string "Optional Gateway API Key (X-API-Key header)"
+        default ""
+
+    config FINDX_REPORT_INTERVAL_SEC
+        int "Upload Interval (seconds)"
+        range 2 60
+        default 5
+
+    config FINDX_LED_GPIO
+        int "Status LED GPIO"
+        default 2
+        help
+            Set to -1 to disable LED indicator.
+
+endmenu
