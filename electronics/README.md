@@ -4,6 +4,7 @@ This directory contains the hardware specifications, BLE advertising/GATT protoc
 
 ## Directory Structure
 
+- `arduino_firmware/` — **Ready-to-upload Arduino IDE `.ino` sketches** for ESP32 DevKit (`findx_tag.ino` and `findx_gateway.ino`), zero external libraries needed.
 - `ble_protocol/` — Binary advertising payload layout, distance estimation formula, and GATT service/characteristic UUIDs.
 - `esp32_firmware/common/` — Shared C protocol header used by both Tag and Gateway firmware.
 - `esp32_firmware/findx_tag/` — ESP-IDF (NimBLE) firmware for the portable BLE tracker tag (beacon + LED alert GATT service + button + battery ADC).
